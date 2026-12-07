@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using gestion_abonnements.Models;
+﻿using gestion_abonnements.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace gestion_abonnements
 {
@@ -11,8 +11,7 @@ namespace gestion_abonnements
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            string dbPath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\..\abonnements.db"));
-            optionsBuilder.UseSqlite($"Data Source={dbPath}");
+            optionsBuilder.UseSqlite("Data Source=abonnements.db");
         }
     }
 }

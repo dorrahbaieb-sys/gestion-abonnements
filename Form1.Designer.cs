@@ -74,18 +74,39 @@
             btnModifierAbo = new Button();
             btnSupprimerAbo = new Button();
             dgvAbonnements = new DataGridView();
+            tabDashboard = new TabPage();
+            lblTotalActifs = new Label();
+            lblBudgetMensuel = new Label();
+            lblTotalPaye = new Label();
+            dgvProchainsRenouvellements = new DataGridView();
+            tabPaiements = new TabPage();
+            cmbAbonnementPaiement = new ComboBox();
+            dtpDatePaiement = new DateTimePicker();
+            numMontantPaye = new NumericUpDown();
+            chkEstPaye = new CheckBox();
+            btnAjouterPaiement = new Button();
+            btnModifierPaiement = new Button();
+            btnSupprimerPaiement = new Button();
+            dgvPaiements = new DataGridView();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numMontant).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAbonnements).BeginInit();
+            tabDashboard.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvProchainsRenouvellements).BeginInit();
+            tabPaiements.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numMontantPaye).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPaiements).BeginInit();
             SuspendLayout();
             // 
             // tabControl1
             // 
+            tabControl1.Controls.Add(tabDashboard);
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPaiements);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
@@ -124,7 +145,6 @@
             txtNomCategorie.Name = "txtNomCategorie";
             txtNomCategorie.Size = new Size(250, 27);
             txtNomCategorie.TabIndex = 0;
-            txtNomCategorie.TextChanged += txtNomCategorie_TextChanged;
             // 
             // btnAjouterCat
             // 
@@ -358,6 +378,149 @@
             dgvAbonnements.Size = new Size(870, 320);
             dgvAbonnements.TabIndex = 10;
             // 
+            // tabDashboard
+            // 
+            tabDashboard.Controls.Add(dgvProchainsRenouvellements);
+            tabDashboard.Controls.Add(lblTotalPaye);
+            tabDashboard.Controls.Add(lblBudgetMensuel);
+            tabDashboard.Controls.Add(lblTotalActifs);
+            tabDashboard.Location = new Point(4, 29);
+            tabDashboard.Name = "tabDashboard";
+            tabDashboard.Size = new Size(912, 527);
+            tabDashboard.TabIndex = 2;
+            tabDashboard.Text = "Tableau de bord";
+            tabDashboard.UseVisualStyleBackColor = true;
+            // 
+            // lblTotalActifs
+            // 
+            lblTotalActifs.AutoSize = true;
+            lblTotalActifs.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalActifs.Location = new Point(262, 131);
+            lblTotalActifs.Name = "lblTotalActifs";
+            lblTotalActifs.Size = new Size(230, 28);
+            lblTotalActifs.TabIndex = 6;
+            lblTotalActifs.Text = "Abonnements actifs : 0";
+            // 
+            // lblBudgetMensuel
+            // 
+            lblBudgetMensuel.AutoSize = true;
+            lblBudgetMensuel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBudgetMensuel.Location = new Point(243, 249);
+            lblBudgetMensuel.Name = "lblBudgetMensuel";
+            lblBudgetMensuel.Size = new Size(427, 28);
+            lblBudgetMensuel.TabIndex = 7;
+            lblBudgetMensuel.Text = "Coût total des abonnements actifs : 0,00 DT";
+            // 
+            // lblTotalPaye
+            // 
+            lblTotalPaye.AutoSize = true;
+            lblTotalPaye.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalPaye.Location = new Point(262, 195);
+            lblTotalPaye.Name = "lblTotalPaye";
+            lblTotalPaye.Size = new Size(354, 28);
+            lblTotalPaye.TabIndex = 8;
+            lblTotalPaye.Text = "Total des paiements réglés : 0,00 DT";
+            // 
+            // dgvProchainsRenouvellements
+            // 
+            dgvProchainsRenouvellements.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvProchainsRenouvellements.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvProchainsRenouvellements.Location = new Point(298, 299);
+            dgvProchainsRenouvellements.Name = "dgvProchainsRenouvellements";
+            dgvProchainsRenouvellements.ReadOnly = true;
+            dgvProchainsRenouvellements.RowHeadersWidth = 51;
+            dgvProchainsRenouvellements.Size = new Size(300, 188);
+            dgvProchainsRenouvellements.TabIndex = 9;
+            // 
+            // tabPaiements
+            // 
+            tabPaiements.Controls.Add(dgvPaiements);
+            tabPaiements.Controls.Add(btnSupprimerPaiement);
+            tabPaiements.Controls.Add(btnModifierPaiement);
+            tabPaiements.Controls.Add(btnAjouterPaiement);
+            tabPaiements.Controls.Add(chkEstPaye);
+            tabPaiements.Controls.Add(numMontantPaye);
+            tabPaiements.Controls.Add(dtpDatePaiement);
+            tabPaiements.Controls.Add(cmbAbonnementPaiement);
+            tabPaiements.Location = new Point(4, 29);
+            tabPaiements.Name = "tabPaiements";
+            tabPaiements.Size = new Size(912, 527);
+            tabPaiements.TabIndex = 3;
+            tabPaiements.Text = "Gestion des Paiements";
+            tabPaiements.UseVisualStyleBackColor = true;
+            // 
+            // cmbAbonnementPaiement
+            // 
+            cmbAbonnementPaiement.FormattingEnabled = true;
+            cmbAbonnementPaiement.Location = new Point(407, 142);
+            cmbAbonnementPaiement.Name = "cmbAbonnementPaiement";
+            cmbAbonnementPaiement.Size = new Size(151, 28);
+            cmbAbonnementPaiement.TabIndex = 0;
+            // 
+            // dtpDatePaiement
+            // 
+            dtpDatePaiement.Location = new Point(373, 282);
+            dtpDatePaiement.Name = "dtpDatePaiement";
+            dtpDatePaiement.Size = new Size(250, 27);
+            dtpDatePaiement.TabIndex = 1;
+            // 
+            // numMontantPaye
+            // 
+            numMontantPaye.DecimalPlaces = 3;
+            numMontantPaye.Location = new Point(451, 76);
+            numMontantPaye.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            numMontantPaye.Name = "numMontantPaye";
+            numMontantPaye.Size = new Size(150, 27);
+            numMontantPaye.TabIndex = 2;
+            // 
+            // chkEstPaye
+            // 
+            chkEstPaye.AutoSize = true;
+            chkEstPaye.Location = new Point(418, 224);
+            chkEstPaye.Name = "chkEstPaye";
+            chkEstPaye.Size = new Size(61, 24);
+            chkEstPaye.TabIndex = 3;
+            chkEstPaye.Text = "Payé";
+            chkEstPaye.UseVisualStyleBackColor = true;
+            // 
+            // btnAjouterPaiement
+            // 
+            btnAjouterPaiement.Location = new Point(304, 105);
+            btnAjouterPaiement.Name = "btnAjouterPaiement";
+            btnAjouterPaiement.Size = new Size(94, 29);
+            btnAjouterPaiement.TabIndex = 4;
+            btnAjouterPaiement.Text = "Ajouter";
+            btnAjouterPaiement.UseVisualStyleBackColor = true;
+            // 
+            // btnModifierPaiement
+            // 
+            btnModifierPaiement.Location = new Point(204, 225);
+            btnModifierPaiement.Name = "btnModifierPaiement";
+            btnModifierPaiement.Size = new Size(94, 29);
+            btnModifierPaiement.TabIndex = 5;
+            btnModifierPaiement.Text = "Modifier";
+            btnModifierPaiement.UseVisualStyleBackColor = true;
+            // 
+            // btnSupprimerPaiement
+            // 
+            btnSupprimerPaiement.Location = new Point(63, 203);
+            btnSupprimerPaiement.Name = "btnSupprimerPaiement";
+            btnSupprimerPaiement.Size = new Size(94, 29);
+            btnSupprimerPaiement.TabIndex = 6;
+            btnSupprimerPaiement.Text = "Supprimer";
+            btnSupprimerPaiement.UseVisualStyleBackColor = true;
+            // 
+            // dgvPaiements
+            // 
+            dgvPaiements.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvPaiements.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPaiements.Location = new Point(167, 331);
+            dgvPaiements.Name = "dgvPaiements";
+            dgvPaiements.ReadOnly = true;
+            dgvPaiements.RowHeadersWidth = 51;
+            dgvPaiements.Size = new Size(300, 188);
+            dgvPaiements.TabIndex = 7;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -375,7 +538,28 @@
             tabPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numMontant).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAbonnements).EndInit();
+            tabDashboard.ResumeLayout(false);
+            tabDashboard.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvProchainsRenouvellements).EndInit();
+            tabPaiements.ResumeLayout(false);
+            tabPaiements.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numMontantPaye).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPaiements).EndInit();
             ResumeLayout(false);
         }
+        private TabPage tabDashboard;
+        private Label lblBudgetMensuel;
+        private Label lblTotalActifs;
+        private DataGridView dgvProchainsRenouvellements;
+        private Label lblTotalPaye;
+        private TabPage tabPaiements;
+        private ComboBox cmbAbonnementPaiement;
+        private Button btnSupprimerPaiement;
+        private Button btnModifierPaiement;
+        private Button btnAjouterPaiement;
+        private CheckBox chkEstPaye;
+        private NumericUpDown numMontantPaye;
+        private DateTimePicker dtpDatePaiement;
+        private DataGridView dgvPaiements;
     }
 }
